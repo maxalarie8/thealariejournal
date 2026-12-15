@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sources | The Alarie Journal</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --background: #0D0D0F;
+            --gold: #C9A96E;
+            --white: #F5F5F7;
+            --silver: #A1A1AA;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--white);
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVIGATION */
+
+        .navigation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 48px;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+        }
+
+        .site-name {
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a.active {
+            font-weight: 700;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* HEADER BANNER */
+
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            background-image: url("homepage-banner.png");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.12);
+        }
+
+        .hero h1 {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 38px;
+            font-weight: 600;
+            color: var(--gold);
+            text-align: center;
+        }
+
+        /* MAIN CONTENT */
+
+        main {
+            flex: 1;
+        }
+
+        .content-width {
+            width: calc(100% - 48px);
+            max-width: 960px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* GOOGLE DOCS EMBED */
+
+        .sources-section {
+            padding-top: 40px;
+            padding-bottom: 60px;
+        }
+
+        .document-container {
+            width: 100%;
+            border: 1px solid rgba(201, 169, 110, 0.35);
+            border-radius: 4px;
+            overflow: hidden;
+            background: var(--white);
+        }
+
+        .document-frame {
+            display: block;
+            width: 100%;
+            height: 1100px;
+            border: none;
+            background: var(--white);
+        }
+
+        /* OPEN ORIGINAL DOCUMENT */
+
+        .document-link {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            background: transparent;
+            color: var(--gold);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition:
+                background 0.25s ease,
+                color 0.25s ease;
+        }
+
+        .document-link:hover {
+            background: var(--gold);
+            color: var(--background);
+        }
+
+        /* RETURN HOME BUTTON */
+
+        .home-section {
+            padding-top: 20px;
+            padding-bottom: 180px;
+        }
+
+        .home-button {
+            display: block;
+            width: 100%;
+            padding: 7px 20px;
+            border: 1px solid var(--white);
+            border-radius: 3px;
+            background: transparent;
+            color: var(--white);
+            font-size: 12px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .home-button:hover {
+            background: rgba(245, 245, 247, 0.08);
+        }
+
+        /* FOOTER */
+
+        .site-footer {
+            padding: 24px 0 20px;
+        }
+
+        .footer-message {
+            font-size: 10px;
+            margin: 0 0 14px;
+            color: var(--white);
+        }
+
+        .sources-button {
+            display: block;
+            width: 100%;
+            padding: 7px 20px;
+            border-radius: 3px;
+            background: var(--white);
+            color: var(--background);
+            font-size: 12px;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .sources-button:hover {
+            background: var(--gold);
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 4px;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 900px) {
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 55px;
+                right: 20px;
+                min-width: 210px;
+                padding: 24px;
+                background: rgba(13, 13, 15, 0.98);
+                border: 1px solid rgba(201, 169, 110, 0.3);
+                border-radius: 5px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hero {
+                height: 240px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .document-frame {
+                height: 900px;
+            }
+
+            .home-section {
+                padding-bottom: 130px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .hero {
+                height: 220px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .content-width {
+                width: calc(100% - 36px);
+            }
+
+            .sources-section {
+                padding-top: 25px;
+                padding-bottom: 35px;
+            }
+
+            .document-frame {
+                height: 750px;
+            }
+
+            .home-section {
+                padding-bottom: 100px;
+            }
+
+            .home-button,
+            .sources-button {
+                padding: 12px 20px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navigation">
+
+        <a href="index.html" class="site-name">
+            The Alarie Journal
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="navLinks">
+
+            ☰
+
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="index.html">Home</a>
+            <a href="sources.html" class="active" aria-current="page">Sources</a>
+            <a href="the-bad.html">The Bad</a>
+            <a href="the-ugly.html">The Ugly</a>
+            <a href="the-good.html">The Good</a>
+            <a href="the-numbers.html">The Numbers</a>
+            <a href="the-verdict.html">The Verdict</a>
+
+        </nav>
+
+    </header>
+
+    <!-- HEADER BANNER -->
+
+    <section class="hero">
+
+        <h1>Sources</h1>
+
+    </section>
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <!-- EMBEDDED GOOGLE DOCUMENT -->
+
+        <section class="sources-section content-width">
+
+            <div class="document-container">
+
+                <iframe
+                    class="document-frame"
+                    src="https://docs.google.com/document/d/16AeDlL854QXcdzDHqVEWyHMZZ6OtxUpUeIWqBlzPSEk/preview"
+                    title="The Alarie Journal Sources"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+            <!-- OPEN ORIGINAL DOCUMENT -->
+
+            <a
+                href="https://docs.google.com/document/d/16AeDlL854QXcdzDHqVEWyHMZZ6OtxUpUeIWqBlzPSEk/edit?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="document-link">
+
+                OPEN IN GOOGLE DOCS ↗
+
+            </a>
+
+        </section>
+
+        <!-- RETURN HOME -->
+
+        <section class="home-section content-width">
+
+            <a href="index.html" class="home-button">
+                Return to Home
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="content-width">
+
+            <p class="footer-message">
+                Thank you for visiting.
+            </p>
+
+            <a href="sources.html" class="sources-button">
+                Sources
+            </a>
+
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen =
+                navLinks.classList.toggle("open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuToggle.textContent =
+                isOpen ? "✕" : "☰";
+
+        });
+
+        navLinks.querySelectorAll("a")
+            .forEach(function (link) {
+
+                link.addEventListener("click", function () {
+
+                    navLinks.classList.remove("open");
+
+                    menuToggle.setAttribute(
+                        "aria-expanded",
+                        "false"
+                    );
+
+                    menuToggle.textContent = "☰";
+
+                });
+
+            });
+
+        window.addEventListener("pageshow", function () {
+
+            navLinks.classList.remove("open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            menuToggle.textContent = "☰";
+
+        });
+
+    </script>
+
+</body>
+</html>
