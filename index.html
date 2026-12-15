@@ -1,0 +1,815 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>The Alarie Journal</title>
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet">
+
+<style>
+
+/* ========================================
+   THE ALARIE JOURNAL
+   HOMEPAGE
+======================================== */
+
+:root {
+    --black: #0D0D0F;
+    --gold: #C9A96E;
+    --white: #F5F5F7;
+    --silver: #A1A1AA;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Roboto', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ========================================
+   NAVIGATION BAR
+======================================== */
+
+.navigation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    z-index: 100;
+}
+
+.site-name {
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-links a {
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 400;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-links a.active {
+    font-weight: 700;
+}
+
+.menu-button {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* ========================================
+   HOMEPAGE BANNER
+======================================== */
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    height: 280px;
+
+    background-image: url("homepage-banner.webp");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.hero-title {
+    position: relative;
+    z-index: 1;
+
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 38px;
+    font-weight: 600;
+
+    margin: 0;
+    padding: 20px;
+}
+
+/* ========================================
+   INTRODUCTION
+======================================== */
+
+.content-width {
+    width: calc(100% - 48px);
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.introduction {
+    padding-top: 32px;
+}
+
+.introduction p {
+    margin: 0;
+
+    color: var(--white);
+    font-family: 'Roboto', sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.48;
+}
+
+/* ENLARGED OPENING WORD */
+
+.opening-word {
+    display: inline;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-right: 5px;
+}
+
+/* ========================================
+   JUMP IN ANIMATION
+======================================== */
+
+.jump-section {
+    position: relative;
+    min-height: 950px;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    padding-top: 300px;
+    padding-bottom: 160px;
+}
+
+.jump-content {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+
+    transform: scale(0.65);
+    opacity: 0.5;
+
+    will-change: transform, opacity;
+}
+
+.jump-title {
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    margin: 0 0 50px;
+}
+
+/* JUMP IN BUTTON */
+
+.jump-button {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 230px;
+    padding: 20px 36px;
+
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+
+    background: transparent;
+    color: var(--gold);
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    text-decoration: none;
+    overflow: hidden;
+    cursor: pointer;
+
+    transition:
+        color 0.35s ease,
+        box-shadow 0.35s ease,
+        transform 0.35s ease;
+}
+
+.jump-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: var(--gold);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform 0.4s ease;
+}
+
+.jump-button span {
+    position: relative;
+    z-index: 1;
+}
+
+.jump-button:hover::before {
+    transform: scaleX(1);
+}
+
+.jump-button:hover {
+    color: var(--black);
+    box-shadow: 0 0 35px #C9A96E35;
+    transform: translateY(-3px);
+}
+
+.jump-button.loading::before {
+    transform: scaleX(1);
+    transition-duration: 0.7s;
+}
+
+.jump-button.loading {
+    color: var(--black);
+    pointer-events: none;
+}
+
+/* ========================================
+   FOOTER
+   REUSED ON EVERY PAGE
+======================================== */
+
+.site-footer {
+    padding-top: 24px;
+    padding-bottom: 20px;
+}
+
+.footer-message {
+    color: var(--white);
+    font-size: 10px;
+    margin: 0 0 14px;
+}
+
+.sources-button {
+    display: block;
+    width: 100%;
+
+    background: var(--white);
+    color: var(--black);
+
+    padding: 7px 20px;
+    border-radius: 3px;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 12px;
+    text-align: center;
+    text-decoration: none;
+
+    transition: background 0.25s ease;
+}
+
+.sources-button:hover {
+    background: var(--gold);
+}
+
+/* ========================================
+   PAGE TRANSITION
+======================================== */
+
+.page-transition {
+    position: fixed;
+    inset: 0;
+
+    background: var(--black);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    z-index: 9999;
+
+    transition:
+        opacity 0.55s ease,
+        visibility 0.55s ease;
+}
+
+.page-transition.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .navigation {
+        padding: 14px 20px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+
+        background: var(--black);
+        padding: 15px 24px;
+
+        border-bottom: 1px solid var(--gold);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        width: 100%;
+        padding: 13px 0;
+        font-size: 15px;
+    }
+
+    .hero {
+        height: 240px;
+    }
+
+    .hero-title {
+        font-size: 30px;
+    }
+
+    .introduction p {
+        font-size: 20px;
+    }
+
+    .opening-word {
+        font-size: 44px;
+    }
+
+    .jump-section {
+        min-height: 650px;
+        padding-top: 190px;
+    }
+
+    .jump-title {
+        font-size: 38px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .hero {
+        height: 220px;
+    }
+
+    .hero-title {
+        font-size: 25px;
+    }
+
+    .content-width {
+        width: calc(100% - 36px);
+    }
+
+    .introduction p {
+        font-size: 17px;
+    }
+
+    .opening-word {
+        font-size: 38px;
+    }
+
+    .jump-title {
+        font-size: 30px;
+        margin-bottom: 32px;
+    }
+
+    .jump-section {
+        min-height: 520px;
+        padding-top: 150px;
+    }
+
+    .jump-button {
+        min-width: 190px;
+        font-size: 12px;
+        padding: 17px 25px;
+    }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .jump-content {
+        transform: none !important;
+        opacity: 1 !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =====================================
+     NAVIGATION BAR
+===================================== -->
+
+<header class="navigation">
+
+    <a class="site-name" href="index.html">
+        The Alarie Journal
+    </a>
+
+    <button class="menu-button"
+            id="menuButton"
+            aria-label="Toggle navigation"
+            aria-controls="navLinks"
+            aria-expanded="false">
+
+        &#9776;
+
+    </button>
+
+    <nav class="nav-links"
+         id="navLinks"
+         aria-label="Main navigation">
+
+        <a href="index.html"
+           class="active"
+           aria-current="page">Home</a>
+
+        <a href="sources.html">Sources</a>
+
+        <a href="the-bad.html">The Bad</a>
+
+        <a href="the-ugly.html">The Ugly</a>
+
+        <a href="the-good.html">The Good</a>
+
+        <a href="the-numbers.html">The Numbers</a>
+
+        <a href="the-verdict.html">The Verdict</a>
+
+    </nav>
+
+</header>
+
+<!-- =====================================
+     ORIGINAL BANNER
+===================================== -->
+
+<section class="hero">
+
+    <h1 class="hero-title">
+        Big Corp v Small Buisness
+    </h1>
+
+</section>
+
+<!-- =====================================
+     ORIGINAL INTRODUCTION
+===================================== -->
+
+<main>
+
+    <section class="introduction content-width">
+
+        <p>
+
+            <span class="opening-word">Big</span>
+            corporations are all around America.
+            We shop at them, we have their credit
+            cards and rewards programs. We talk
+            about them and say their our favorites.
+            But every big business has to come from
+            somewhere. It starts as a little seed.
+            Or as a small business. Big corporations
+            and small business have a fascinating
+            and interesting - sometimes controversial
+            - relationship. Both, as consumers we
+            heavily depend on.
+
+        </p>
+
+    </section>
+
+    <!-- =================================
+         SCROLL ANIMATION
+    ================================= -->
+
+    <section class="jump-section"
+             id="jumpSection">
+
+        <div class="jump-content"
+             id="jumpContent">
+
+            <h2 class="jump-title">
+                Ready to learn more?
+            </h2>
+
+            <a href="the-bad.html"
+               class="jump-button"
+               id="jumpButton">
+
+                <span>JUMP IN &#8594;</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- =====================================
+     UNIVERSAL FOOTER
+===================================== -->
+
+<footer class="site-footer content-width">
+
+    <p class="footer-message">
+        Thank you for visiting.
+    </p>
+
+    <a href="sources.html"
+       class="sources-button">
+
+        Sources
+
+    </a>
+
+</footer>
+
+<!-- PAGE TRANSITION OVERLAY -->
+
+<div class="page-transition"
+     id="pageTransition"
+     aria-hidden="true">
+</div>
+
+<script>
+
+/* ========================================
+   MOBILE NAVIGATION
+======================================== */
+
+const menuButton =
+    document.getElementById("menuButton");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+menuButton.addEventListener("click", function() {
+
+    const isOpen =
+        navLinks.classList.toggle("open");
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
+
+});
+
+/* ========================================
+   SCROLL-RESPONSIVE ANIMATION
+======================================== */
+
+const jumpContent =
+    document.getElementById("jumpContent");
+
+const jumpButton =
+    document.getElementById("jumpButton");
+
+const pageTransition =
+    document.getElementById("pageTransition");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+function updateScrollAnimation() {
+
+    if (reducedMotion) return;
+
+    const rect =
+        jumpContent.getBoundingClientRect();
+
+    const viewportHeight =
+        window.innerHeight;
+
+    const center =
+        rect.top + rect.height / 2;
+
+    const start =
+        viewportHeight * 0.85;
+
+    const end =
+        viewportHeight * 0.35;
+
+    let progress =
+        (start - center) / (start - end);
+
+    progress =
+        Math.max(0, Math.min(1, progress));
+
+    const scale =
+        0.65 + progress * 0.35;
+
+    const opacity =
+        0.5 + progress * 0.5;
+
+    jumpContent.style.transform =
+        "scale(" + scale + ")";
+
+    jumpContent.style.opacity =
+        opacity;
+
+}
+
+let scrollPending = false;
+
+window.addEventListener("scroll", function() {
+
+    if (!scrollPending) {
+
+        requestAnimationFrame(function() {
+
+            updateScrollAnimation();
+
+            scrollPending = false;
+
+        });
+
+        scrollPending = true;
+
+    }
+
+}, { passive: true });
+
+window.addEventListener(
+    "resize",
+    updateScrollAnimation
+);
+
+window.addEventListener(
+    "load",
+    updateScrollAnimation
+);
+
+updateScrollAnimation();
+
+/* ========================================
+   AUTOMATIC PAGE NAVIGATION
+   NO GOOGLE SITES IFRAME RESTRICTIONS
+======================================== */
+
+let navigating = false;
+
+jumpButton.addEventListener("click", function(event) {
+
+    if (
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+    ) {
+        return;
+    }
+
+    event.preventDefault();
+
+    if (navigating) return;
+
+    navigating = true;
+
+    const destination = jumpButton.href;
+
+    if (reducedMotion) {
+
+        window.location.href = destination;
+        return;
+
+    }
+
+    jumpButton.classList.add("loading");
+
+    setTimeout(function() {
+
+        pageTransition.classList.add("active");
+
+        setTimeout(function() {
+
+            window.location.href = destination;
+
+        }, 550);
+
+    }, 700);
+
+});
+
+/* RESET WHEN USING BROWSER BACK BUTTON */
+
+window.addEventListener("pageshow", function() {
+
+    navigating = false;
+
+    jumpButton.classList.remove("loading");
+
+    pageTransition.classList.remove("active");
+
+    updateScrollAnimation();
+
+});
+
+</script>
+
+</body>
+
+</html>
