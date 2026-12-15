@@ -1,0 +1,1249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Ugly | The Alarie Journal</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #0D0D0F;
+            --gold: #C9A96E;
+            --white: #F5F5F7;
+            --silver: #A1A1AA;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--white);
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* NAVIGATION */
+
+        .navigation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 48px;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+        }
+
+        .site-name {
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a.active {
+            font-weight: 700;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* HEADER BANNER */
+
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            background-image: url("homepage-banner.png");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.12);
+        }
+
+        .hero h1 {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 38px;
+            font-weight: 600;
+            color: var(--gold);
+            text-align: center;
+        }
+
+        /* MAIN ARTICLE */
+
+        main {
+            flex: 1;
+        }
+
+        .content-width {
+            width: calc(100% - 48px);
+            max-width: 960px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .article {
+            padding-top: 32px;
+        }
+
+        .article p {
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1.48;
+            margin: 0 0 24px;
+        }
+
+        .intro-paragraph {
+            margin-bottom: 58px !important;
+        }
+
+        .walmart-paragraph {
+            margin-bottom: 48px !important;
+        }
+
+        .opening-word {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-right: 5px;
+        }
+
+        /* THEIR ULTIMATE GOAL ANIMATION */
+
+        .goal-section {
+            min-height: 460px;
+            padding: 85px 0 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .goal-content {
+            width: 100%;
+            transform-origin: center;
+            will-change: transform, opacity, filter;
+        }
+
+        .goal-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--white);
+            margin: 0 0 24px;
+        }
+
+        .goal-statements {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 34px;
+            font-weight: 700;
+            line-height: 1.48;
+            color: var(--gold);
+        }
+
+        .goal-statements span {
+            display: block;
+        }
+
+        .goal-source {
+            margin-top: 28px;
+            color: var(--silver);
+            font-size: 9px;
+            line-height: 1.45;
+            font-weight: 400;
+        }
+
+        .goal-source span {
+            display: block;
+        }
+
+        /* LEGAL PARAGRAPH */
+
+        .legal-section {
+            margin-bottom: 75px;
+        }
+
+        /* FTC TWO-COLUMN SECTION */
+
+        .ftc-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+            margin-top: 30px;
+        }
+
+        .ftc-article p {
+            margin: 0;
+        }
+
+        .business-effects {
+            margin-top: 54px;
+        }
+
+        .business-effects p {
+            margin-bottom: 12px;
+        }
+
+        /* FTC COMPANY ANIMATION */
+
+        .ftc-panel {
+            padding: 35px 0 20px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .ftc-eyebrow {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .ftc-title {
+            font-size: 21px;
+            line-height: 1.3;
+            font-weight: 800;
+            color: var(--white);
+            margin: 0 0 18px;
+        }
+
+        .company-list {
+            position: relative;
+            border-left: 2px solid var(--gold);
+        }
+
+        .company-row {
+            display: flex;
+            align-items: center;
+            min-height: 37px;
+            padding: 10px 0 10px 12px;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+        }
+
+        .company-arrow {
+            flex-shrink: 0;
+            font-size: 21px;
+            font-weight: 400;
+            color: var(--gold);
+            transition:
+                transform 0.45s ease,
+                opacity 0.45s ease;
+        }
+
+        .company-name {
+            flex: 1;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--white);
+            transition:
+                color 0.4s ease,
+                opacity 0.4s ease,
+                transform 0.4s ease;
+        }
+
+        .company-number {
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            color: var(--silver);
+            transition: color 0.4s ease;
+        }
+
+        /* Unrevealed company rows */
+
+        .animations-enabled .company-row:not(.revealed) .company-arrow {
+            opacity: 0;
+            transform: translateX(-22px);
+        }
+
+        .animations-enabled .company-row:not(.revealed) .company-name {
+            opacity: 0.18;
+            transform: translateX(-6px);
+        }
+
+        .animations-enabled .company-row:not(.revealed) .company-number {
+            color: #333337;
+        }
+
+        /* Revealed company rows */
+
+        .company-row.revealed .company-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .company-row.revealed .company-name {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .company-row.revealed .company-number {
+            color: var(--silver);
+        }
+
+        /* FTC PROGRESS BAR */
+
+        .ftc-progress-track {
+            width: 100%;
+            height: 1px;
+            margin-top: 20px;
+            background: rgba(201, 169, 110, 0.15);
+        }
+
+        .ftc-progress-fill {
+            height: 100%;
+            width: 100%;
+            background: var(--gold);
+            box-shadow: 0 0 8px rgba(201, 169, 110, 0.3);
+            transition: width 0.35s ease;
+        }
+
+        .ftc-counter {
+            margin-top: 10px;
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            color: var(--silver);
+        }
+
+        /* THE GOOD BUTTON */
+
+        .next-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 240px 20px 230px;
+            overflow: hidden;
+        }
+
+        .next-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 200px;
+            padding: 18px 36px;
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            background: transparent;
+            color: var(--gold);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-decoration: none;
+            cursor: pointer;
+            transform-origin: center;
+            transition:
+                box-shadow 0.3s ease,
+                background 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+        }
+
+        .next-button:hover {
+            box-shadow: 0 0 25px rgba(201, 169, 110, 0.35);
+            transform: translateY(-3px);
+        }
+
+        .next-button:focus-visible {
+            outline: 2px solid var(--white);
+            outline-offset: 5px;
+        }
+
+        .next-button.spinning {
+            pointer-events: none;
+            animation: spinButton 750ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .next-button.flying {
+            pointer-events: none;
+            animation: flyButton 550ms cubic-bezier(0.55, 0.05, 0.85, 0.5) forwards;
+        }
+
+        @keyframes spinButton {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.12);
+                box-shadow: 0 0 35px rgba(201, 169, 110, 0.45);
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        @keyframes flyButton {
+            0% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateX(120vw);
+                opacity: 0;
+            }
+        }
+
+        /* FOOTER */
+
+        .site-footer {
+            padding: 24px 0 20px;
+        }
+
+        .footer-message {
+            font-size: 10px;
+            margin: 0 0 14px;
+            color: var(--white);
+        }
+
+        .sources-button {
+            display: block;
+            width: 100%;
+            padding: 7px 20px;
+            border-radius: 3px;
+            background: var(--white);
+            color: var(--background);
+            font-size: 12px;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .sources-button:hover {
+            background: var(--gold);
+        }
+
+        /* PAGE TRANSITION */
+
+        .page-transition {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--background);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .page-transition.active {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 900px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 55px;
+                right: 20px;
+                min-width: 210px;
+                padding: 24px;
+                background: rgba(13, 13, 15, 0.98);
+                border: 1px solid rgba(201, 169, 110, 0.3);
+                border-radius: 5px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hero {
+                height: 240px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .article p {
+                font-size: 20px;
+            }
+
+            .opening-word {
+                font-size: 44px;
+            }
+
+            .goal-title {
+                font-size: 38px;
+            }
+
+            .goal-statements {
+                font-size: 27px;
+            }
+
+            .goal-section {
+                min-height: 390px;
+                padding: 65px 0;
+            }
+
+            .ftc-section {
+                gap: 30px;
+            }
+
+            .ftc-title {
+                font-size: 19px;
+            }
+
+            .next-section {
+                padding: 170px 20px 180px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .ftc-section {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .ftc-panel {
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+
+            .company-row {
+                min-height: 44px;
+            }
+
+            .company-name {
+                font-size: 13px;
+            }
+
+            .business-effects {
+                margin-top: 35px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                height: 220px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .content-width {
+                width: calc(100% - 36px);
+            }
+
+            .article p {
+                font-size: 17px;
+            }
+
+            .opening-word {
+                font-size: 38px;
+            }
+
+            .intro-paragraph {
+                margin-bottom: 35px !important;
+            }
+
+            .walmart-paragraph {
+                margin-bottom: 35px !important;
+            }
+
+            .goal-section {
+                min-height: 340px;
+                padding: 50px 0;
+            }
+
+            .goal-title {
+                font-size: 29px;
+            }
+
+            .goal-statements {
+                font-size: 20px;
+            }
+
+            .goal-source {
+                font-size: 8px;
+            }
+
+            .legal-section {
+                margin-bottom: 45px;
+            }
+
+            .next-section {
+                padding: 130px 20px 140px;
+            }
+
+            .next-button {
+                min-width: 190px;
+                padding: 17px 25px;
+                font-size: 12px;
+            }
+        }
+
+        /* REDUCED MOTION ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .goal-content {
+                transform: none !important;
+                opacity: 1 !important;
+                filter: none !important;
+            }
+
+            .company-arrow,
+            .company-name {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .company-number {
+                color: var(--silver) !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navigation">
+
+        <a href="index.html" class="site-name">
+            The Alarie Journal
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="navLinks">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="index.html">Home</a>
+            <a href="sources.html">Sources</a>
+            <a href="the-bad.html">The Bad</a>
+            <a href="the-ugly.html" class="active" aria-current="page">The Ugly</a>
+            <a href="the-good.html">The Good</a>
+            <a href="the-numbers.html">The Numbers</a>
+            <a href="the-verdict.html">The Verdict</a>
+
+        </nav>
+
+    </header>
+
+    <!-- HEADER BANNER -->
+
+    <section class="hero">
+        <h1>The Ugly</h1>
+    </section>
+
+    <!-- MAIN ARTICLE -->
+
+    <main>
+
+        <article class="article content-width">
+
+            <p class="intro-paragraph">
+                Amazon made a stupid decision destroying a small business but sometimes corporations do stuff on purpose for the one true goal of money.
+            </p>
+
+            <p class="walmart-paragraph">
+                <span class="opening-word">Walmart</span> is not innocent in the idea of making money. In September of 2000 Walmart was accused of predatory pricing by Wisconsin and Germany. In Oklahoma Walmart faces a private lawsuit.
+            </p>
+
+            <p>
+                What do they mean by predatory pricing? In small rural towns in Wisconsin such as, Beloit, Oshkosh, Racine, Tomah, and West Bend. Small mom &amp; pop stores operate. Walmart is being accused of deliberately pricing down their items. Yeah the "everyday low prices" slogan is harming small business. With strong relationships to supplies and abilities to take a loss on cheaper items, staple goods such as, butter, milk, laundry detergent and more can be priced way down while small business cant compete with those costs.
+            </p>
+
+            <!-- THEIR ULTIMATE GOAL -->
+
+            <section class="goal-section" id="goalSection">
+
+                <div class="goal-content" id="goalContent">
+
+                    <h2 class="goal-title">
+                        Their ultimate goal?
+                    </h2>
+
+                    <div class="goal-statements">
+
+                        <span>Drive small businesses out of town.</span>
+
+                        <span>Monopolize the area.</span>
+
+                        <span>Drive prices back up.</span>
+
+                    </div>
+
+                    <div class="goal-source">
+
+                        <span>
+                            Source: Wal-Mart Charged With Predatory Pricing
+                        </span>
+
+                        <span>
+                            Published November 1, 2000, by Stacy Mitchell
+                        </span>
+
+                        <span>
+                            Institute for Local Self-Reliance
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- LEGAL CONSEQUENCES -->
+
+            <section class="legal-section">
+
+                <p>
+                    Is this illegal? Of course it is. The Wisconsin department of Agriculture states that it violates their anti-trust laws. In Germany their "Federal Cartel Office" orders Walmart to raise prices or face fines of only $434,000 if it fails to comply.
+                </p>
+
+            </section>
+
+            <!-- FTC INVESTIGATION -->
+
+            <section class="ftc-section" id="ftcSection">
+
+                <!-- LEFT COLUMN -->
+
+                <div class="ftc-article">
+
+                    <p>
+                        Dont worry Walmart was not just putting it all on you. In 2024 the FTC (Federal Trade Commission) published an article about big grocery companies that during COVID-19 would use that pandemic to gain economic power. These businesses have more money and negotiating power and use that to THREATEN suppliers with financial penalties if orders were sent incomplete or late. This put massive pressure on the supplies and caused them to prioritize big grocery orders over small business.
+                    </p>
+
+                    <div class="business-effects">
+
+                        <p>
+                            What this caused for small businesses?
+                        </p>
+
+                        <p>
+                            Lack of inventory
+                        </p>
+
+                        <p>
+                            Lack of sales
+                        </p>
+
+                        <p>
+                            Loss of profits and huge financial strains.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN: ANIMATED COMPANY LIST -->
+
+                <div class="ftc-panel" id="ftcPanel">
+
+                    <div class="ftc-eyebrow">
+                        FTC / CORPORATE ANALYSIS
+                    </div>
+
+                    <h2 class="ftc-title">
+                        Companies the FTC mentioned
+                    </h2>
+
+                    <div class="company-list">
+
+                        <div class="company-row">
+                            <span class="company-arrow">⟶</span>
+                            <span class="company-name">Walmart</span>
+                            <span class="company-number">01</span>
+                        </div>
+
+                        <div class="company-row">
+                            <span class="company-arrow">⟶</span>
+                            <span class="company-name">Amazon</span>
+                            <span class="company-number">02</span>
+                        </div>
+
+                        <div class="company-row">
+                            <span class="company-arrow">⟶</span>
+                            <span class="company-name">Kroger</span>
+                            <span class="company-number">03</span>
+                        </div>
+
+                        <div class="company-row">
+                            <span class="company-arrow">⟶</span>
+                            <span class="company-name">C&amp;S Wholesale Grocers</span>
+                            <span class="company-number">04</span>
+                        </div>
+
+                        <div class="company-row">
+                            <span class="company-arrow">⟶</span>
+                            <span class="company-name">Associated Wholesale Grocers</span>
+                            <span class="company-number">05</span>
+                        </div>
+
+                        <div class="company-row">
+                            <span class="company-arrow">⟶</span>
+                            <span class="company-name">McLane Company</span>
+                            <span class="company-number">06</span>
+                        </div>
+
+                        <div class="company-row">
+                            <span class="company-arrow">⟶</span>
+                            <span class="company-name">Procter &amp; Gamble</span>
+                            <span class="company-number">07</span>
+                        </div>
+
+                        <div class="company-row">
+                            <span class="company-arrow">⟶</span>
+                            <span class="company-name">Tyson Foods</span>
+                            <span class="company-number">08</span>
+                        </div>
+
+                        <div class="company-row">
+                            <span class="company-arrow">⟶</span>
+                            <span class="company-name">Kraft Heinz</span>
+                            <span class="company-number">09</span>
+                        </div>
+
+                    </div>
+
+                    <div class="ftc-progress-track">
+
+                        <div
+                            class="ftc-progress-fill"
+                            id="ftcProgress">
+                        </div>
+
+                    </div>
+
+                    <div class="ftc-counter" id="ftcCounter">
+                        09 / 09 — COMPANIES REVEALED
+                    </div>
+
+                </div>
+
+            </section>
+
+        </article>
+
+        <!-- THE GOOD BUTTON -->
+
+        <section class="next-section">
+
+            <a
+                href="the-good.html"
+                class="next-button"
+                id="nextButton">
+
+                THE GOOD →
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="content-width">
+
+            <p class="footer-message">
+                Thank you for visiting.
+            </p>
+
+            <a href="sources.html" class="sources-button">
+                Sources
+            </a>
+
+        </div>
+
+    </footer>
+
+    <div class="page-transition" id="pageTransition"></div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        const goalContent = document.getElementById("goalContent");
+
+        const ftcPanel = document.getElementById("ftcPanel");
+        const companyRows = document.querySelectorAll(".company-row");
+        const ftcProgress = document.getElementById("ftcProgress");
+        const ftcCounter = document.getElementById("ftcCounter");
+
+        const nextButton = document.getElementById("nextButton");
+        const pageTransition = document.getElementById("pageTransition");
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        let transitioning = false;
+        let ticking = false;
+        let revealedCompanies = 0;
+
+        function clamp(value, minimum, maximum) {
+            return Math.min(maximum, Math.max(minimum, value));
+        }
+
+        /* MOBILE NAVIGATION */
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = navLinks.classList.toggle("open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+        /* UPDATE FTC COUNTER */
+
+        function revealCompanies(count) {
+
+            count = clamp(count, 0, companyRows.length);
+
+            companyRows.forEach(function (row, index) {
+
+                row.classList.toggle(
+                    "revealed",
+                    index < count
+                );
+
+            });
+
+            const percentage =
+                (count / companyRows.length) * 100;
+
+            ftcProgress.style.width = percentage + "%";
+
+            const formattedCount =
+                String(count).padStart(2, "0");
+
+            const formattedTotal =
+                String(companyRows.length).padStart(2, "0");
+
+            ftcCounter.textContent =
+                formattedCount +
+                " / " +
+                formattedTotal +
+                " — COMPANIES REVEALED";
+
+            revealedCompanies = count;
+
+        }
+
+        /* SCROLL-TRIGGERED ANIMATIONS */
+
+        function updateScrollAnimations() {
+
+            if (reducedMotion.matches) {
+
+                goalContent.style.transform = "scale(1)";
+                goalContent.style.opacity = "1";
+                goalContent.style.filter = "none";
+
+                revealCompanies(companyRows.length);
+
+                ticking = false;
+                return;
+
+            }
+
+            const viewportHeight = window.innerHeight;
+
+            /* THEIR ULTIMATE GOAL */
+
+            const goalRect =
+                goalContent.getBoundingClientRect();
+
+            const goalCenter =
+                goalRect.top + goalRect.height / 2;
+
+            const goalStart = viewportHeight * 1.05;
+            const goalEnd = viewportHeight * 0.48;
+
+            const goalProgress = clamp(
+                (goalStart - goalCenter) /
+                (goalStart - goalEnd),
+                0,
+                1
+            );
+
+            const goalScale =
+                0.45 + goalProgress * 0.55;
+
+            const goalOpacity =
+                0.15 + goalProgress * 0.85;
+
+            const goalBlur =
+                5 * (1 - goalProgress);
+
+            goalContent.style.transform =
+                "scale(" + goalScale + ")";
+
+            goalContent.style.opacity =
+                String(goalOpacity);
+
+            goalContent.style.filter =
+                "blur(" + goalBlur + "px)";
+
+            /* FTC COMPANY REVEAL */
+
+            const ftcRect =
+                ftcPanel.getBoundingClientRect();
+
+            const ftcStart = viewportHeight * 0.92;
+            const ftcEnd = viewportHeight * 0.15;
+
+            const ftcScrollProgress = clamp(
+                (ftcStart - ftcRect.top) /
+                (ftcStart - ftcEnd),
+                0,
+                1
+            );
+
+            const visibleCompanies = Math.floor(
+                ftcScrollProgress * companyRows.length
+            );
+
+            if (visibleCompanies !== revealedCompanies) {
+
+                revealCompanies(visibleCompanies);
+
+            }
+
+            ticking = false;
+
+        }
+
+        function requestScrollUpdate() {
+
+            if (!ticking) {
+
+                ticking = true;
+
+                window.requestAnimationFrame(
+                    updateScrollAnimations
+                );
+
+            }
+
+        }
+
+        /* INITIALIZE ANIMATIONS */
+
+        if (!reducedMotion.matches) {
+
+            document.body.classList.add(
+                "animations-enabled"
+            );
+
+            revealCompanies(0);
+
+        } else {
+
+            revealCompanies(companyRows.length);
+
+        }
+
+        window.addEventListener(
+            "scroll",
+            requestScrollUpdate,
+            { passive: true }
+        );
+
+        window.addEventListener(
+            "resize",
+            requestScrollUpdate
+        );
+
+        window.addEventListener(
+            "load",
+            requestScrollUpdate
+        );
+
+        reducedMotion.addEventListener(
+            "change",
+            requestScrollUpdate
+        );
+
+        requestScrollUpdate();
+
+        /* THE GOOD BUTTON TRANSITION */
+
+        nextButton.addEventListener("click", function (event) {
+
+            if (
+                event.ctrlKey ||
+                event.metaKey ||
+                event.shiftKey ||
+                event.altKey ||
+                event.button !== 0
+            ) {
+                return;
+            }
+
+            event.preventDefault();
+
+            if (transitioning) {
+                return;
+            }
+
+            transitioning = true;
+
+            const destination = nextButton.href;
+
+            if (reducedMotion.matches) {
+
+                window.location.href = destination;
+                return;
+
+            }
+
+            // Rotate the button 360 degrees.
+
+            nextButton.classList.add("spinning");
+
+            setTimeout(function () {
+
+                nextButton.classList.remove("spinning");
+
+                // Fly off the right side of the screen.
+
+                nextButton.classList.add("flying");
+
+                setTimeout(function () {
+
+                    pageTransition.classList.add("active");
+
+                    setTimeout(function () {
+
+                        window.location.href = destination;
+
+                    }, 350);
+
+                }, 550);
+
+            }, 750);
+
+        });
+
+        /* RESET WHEN RETURNING TO THE PAGE */
+
+        window.addEventListener("pageshow", function () {
+
+            transitioning = false;
+
+            nextButton.classList.remove(
+                "spinning",
+                "flying"
+            );
+
+            pageTransition.classList.remove("active");
+
+            navLinks.classList.remove("open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            menuToggle.textContent = "☰";
+
+            requestScrollUpdate();
+
+        });
+    </script>
+
+</body>
+</html>
